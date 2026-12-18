@@ -1,14 +1,11 @@
 package app.mctoolbox.patches.installlocation
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.string
 
+// Match the method identity, not its package literal, so the package patch can run in either order.
 object McPackageLookupFingerprint : Fingerprint(
     definingClass = "Lio/mrarm/mctoolbox/MinecraftActivity;",
     name = "onCreate",
     returnType = "V",
-    parameters = listOf("Landroid/os/Bundle;"),
-    filters = listOf(
-        string("com.mojang.minecraftpe")
-    )
+    parameters = listOf("Landroid/os/Bundle;")
 )

@@ -1,37 +1,46 @@
 # Toolbox for Minecraft PE — Morphe Patches
 
-Toolbox-only [Morphe](https://github.com/MorpheApp) patch bundle for `io.mrarm.mctoolbox`.
+Toolbox-only [Morphe](https://github.com/MorpheApp) patches for `io.mrarm.mctoolbox` version 5.4.58.
 
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> Toolbox for Minecraft PE 5.4.58 • 2 patches
+> Toolbox for Minecraft PE 5.4.58 • 3 patches
 
 | Patch | Description |
 | --- | --- |
-| Bypass Google Play Install Check | Makes Toolbox behave as if it was installed from Google Play. |
-| Premium | Enables premium features by bypassing in-app purchase verification. |
+| Bypass Google Play Install Check | Makes Toolbox behave as if Minecraft was installed from Google Play. |
+| Custom Minecraft Package | Loads Minecraft from the configured application ID. |
+| Premium | Existing premium patch. |
 <!-- PATCHES_END -->
 
-## Download and usage
+## Configure the Minecraft target
 
-Builds produce a Morphe patch bundle in `patches/build/libs/*.mpp`. Releases provide the downloadable `.mpp` file.
+Edit [config.json](config.json) before building:
 
-Add the patch source to Morphe:
-https://morphe.software/add-source?github=koibitodev/toolbox
-
-Or use the repository URL: https://github.com/koibitodev/toolbox
-
-## Build
-
-Use JDK 21 and run:
-
-```sh
-./gradlew :patches:buildAndroid generatePatchesList --no-daemon
+```json
+{
+  "mcpackage": "com.mojang.minecraftpe.morphe"
+}
 ```
 
-The generated `.mpp` is located under `patches/build/libs/`.
+Use the exact package name of your installed, supported Minecraft clone.
+Use `com.mojang.minecraftpe` to restore the original target. The value is compiled into the MPP; changing this file requires rebuilding and re-patching Toolbox. The patch redirects installed-app lookups, assets and native-library selection, and updates the Toolbox manifest package query. It does not rename Minecraft or change the supported Minecraft version list, Xbox identity, or game save locations.
+
+For both Minecraft installations to coexist, install the old version under a different application ID. Test compatibility of the clone (including native libraries) before using important worlds.
+
+## Build and use
+
+Use JDK 21:
+
+```sh
+./gradlew :patches:buildAndroid :patches:generatePatchesList --no-daemon
+```
+
+The MPP is in `patches/build/libs/`. Alternatively, run **Build Toolbox patches** in GitHub Actions and download its artifact. The **Release** workflow publishes an MPP from a version branch such as `v1.2.3`.
+
+Add the repository to Morphe using https://morphe.software/add-source?github=koibitodev/toolbox or import your built MPP. Select **Custom Minecraft Package** when patching Toolbox 5.4.58.
 
 ## License and attribution
 
-See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the inherited license and attribution. This repository is based on Morphe patches source code and has been reduced to Toolbox-specific patches.
+See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the inherited license and attribution.

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -46,31 +47,10 @@ jobs:
       - name: Build Morphe patch bundle
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid generatePatchesList --no-daemon --stacktrace
+        run: ./gradlew :patches:buildAndroid :patches:generatePatchesList --no-daemon --stacktrace
 
       - name: Verify bundle
-        shell: bash
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          bundles=(patches/build/libs/*.mpp)
-          if (( ${#bundles[@]} != 1 )); then
-            echo "::error::Expected exactly one .mpp bundle, got ${#bundles[@]}"
-            exit 1
-          fi
-          test -s "${bundles[0]}"
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          p = Path("patches-list.json")
-          data = json.loads(p.read_text())
-          patches = data["patches"]
-          assert len(patches) == 2, f"Expected two Toolbox patches, got {len(patches)}"
-          for patch in patches:
-              packages = patch["compatiblePackages"]
-              assert packages and all(item["packageName"] == "io.mrarm.mctoolbox" for item in packages), patch["name"]
-          print("Validated Toolbox-only patch list")
-          PY
+        run: python3 .github/scripts/verify_bundle.py
 
       - name: Upload MPP artifact
         uses: actions/upload-artifact@v4

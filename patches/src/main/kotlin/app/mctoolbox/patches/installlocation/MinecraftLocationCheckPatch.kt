@@ -13,8 +13,7 @@ val mctoolboxPlaySpoofPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_MCTOOLBOX)
 
     execute {
-        val entryIdx = McPackageLookupFingerprint.instructionMatches[0].index
-        McPackageLookupFingerprint.method.addInstructions(entryIdx, """
+        McPackageLookupFingerprint.method.addInstructions(0, """
             invoke-static {p0}, Landroid/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
             move-result-object v11
             invoke-interface {v11}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences${'$'}Editor;

@@ -29,6 +29,34 @@
       "options": []
     },
     {
+      "name": "Custom Minecraft Package",
+      "description": "Loads Minecraft from the package configured in config.json when this bundle was built.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "io.mrarm.mctoolbox",
+          "name": "Toolbox for Minecraft PE",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#3E2723",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.4.58",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Premium",
       "description": "Enables premium features by bypassing in-app purchase verification.",
       "default": true,
