@@ -1,13 +1,13 @@
-group = "legendsciber"
+group = "koibitodev"
 
 patches {
     about {
-        name = "legendsciber's Patches"
-        description = "Morphe patches by legendsciber"
-        source = "https://github.com/legendsciber/morphe-patches"
-        author = "legendsciber"
+        name = "Toolbox Patches"
+        description = "Morphe patches for Toolbox for Minecraft PE"
+        source = "https://github.com/koibitodev/toolbox"
+        author = "koibitodev"
         contact = "na"
-        website = "https://github.com/legendsciber/morphe-patches"
+        website = "https://github.com/koibitodev/toolbox"
         license = "GPLv3"
     }
 }
